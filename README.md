@@ -1,7 +1,6 @@
 # dev-standards
 
-Estándares de ingeniería compartidos entre mis repos (nexus, shinko, personales).
-Público a propósito: cualquier repo de cualquier org lo consume sin auth.
+Estándares de ingeniería para utilizar en repositorios npm.
 
 **v1 — `commit-guard`:** rechaza commits autorados o co-autorados por **agentes de
 IA** (Cursor, Copilot, Claude, Devin, …). El código lo autora y revisa una persona.

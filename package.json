@@ -2,6 +2,7 @@
   "name": "@dforce2055/dev-standards",
   "version": "1.0.0",
   "description": "Estándares de ingeniería compartidos. v1: commit-guard — rechaza commits autorados/co-autorados por agentes de IA.",
+  "author": "Diego Pérez <dperez2055@gmail.com>",
   "type": "module",
   "bin": {
     "commit-guard": "bin/commit-guard.mjs"
