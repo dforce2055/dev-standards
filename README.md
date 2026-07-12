@@ -24,7 +24,7 @@ npm i -D github:dforce2055/dev-standards#v1
 `.husky/commit-msg`:
 
 ```sh
-node_modules/.bin/commit-guard "$1"
+node_modules/.bin/commit-guard --pending "$1"
 ```
 
 Y asegurate de tener el auto-install de Husky en `package.json`:
