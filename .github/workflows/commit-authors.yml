@@ -1,0 +1,44 @@
+name: commit-authors
+
+# Reusable workflow: rechaza commits de agentes de IA en el rango de un PR.
+# Un repo consumidor lo llama con:
+#
+#   jobs:
+#     commit-authors:
+#       uses: dforce2055/dev-standards/.github/workflows/commit-authors.yml@v1
+#
+# Es público, así que lo puede llamar cualquier repo de cualquier org.
+# En plan Free + repo privado corre y deja el check visible (no puede ser
+# "required", pero el reviewer ve la X).
+
+on:
+  workflow_call:
+
+jobs:
+  commit-authors:
+    runs-on: ubuntu-latest
+    steps:
+      # 1) El repo que dispara el workflow (el PR), con toda la historia.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 2) El guard (este mismo repo, pineado).
+      - uses: actions/checkout@v4
+        with:
+          repository: dforce2055/dev-standards
+          ref: v1
+          path: .dev-standards
+
+      - name: Sin autoría de agentes de IA
+        run: |
+          zero='0000000000000000000000000000000000000000'
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            range='${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}'
+          elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "$zero" ]; then
+            range='${{ github.event.before }}..${{ github.sha }}'
+          else
+            echo "Sin rango que validar; ok."; exit 0
+          fi
+          echo "Validando rango: $range"
+          node .dev-standards/bin/commit-guard.mjs --range "$range"

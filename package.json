@@ -1,0 +1,24 @@
+{
+  "name": "@dforce2055/dev-standards",
+  "version": "1.0.0",
+  "description": "Estándares de ingeniería compartidos. v1: commit-guard — rechaza commits autorados/co-autorados por agentes de IA.",
+  "type": "module",
+  "bin": {
+    "commit-guard": "bin/commit-guard.mjs"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dforce2055/dev-standards.git"
+  }
+}
