@@ -23,7 +23,13 @@ npm i -D github:dforce2055/dev-standards#v1
 `.husky/commit-msg`:
 
 ```sh
-node_modules/.bin/commit-guard --pending "$1"
+# fail-open: si el guard no está instalado (falta `npm install`), no bloquea el
+# commit — el check de CI lo cubre igual.
+if [ -x node_modules/.bin/commit-guard ]; then
+  node_modules/.bin/commit-guard --pending "$1" || exit 1
+else
+  echo "⚠️  commit-guard no instalado — corré 'npm install'. (El check corre igual en CI.)" >&2
+fi
 ```
 
 Y asegurate de tener el auto-install de Husky en `package.json`:
