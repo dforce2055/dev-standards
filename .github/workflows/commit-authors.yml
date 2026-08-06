@@ -19,12 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # 1) El repo que dispara el workflow (el PR), con toda la historia.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       # 2) El guard (este mismo repo, pineado).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: dforce2055/dev-standards
           ref: v1
